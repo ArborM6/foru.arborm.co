@@ -54,7 +54,7 @@ export function Footer() {
                     hello@arborm.com
                   </a>
                 </p>
-                <p className="text-foreground/80">{t.footer.companyZh}</p>
+                <p className="text-foreground/80">{lang === "en" ? t.footer.companyEn : t.footer.companyZh}</p>
               </div>
             </div>
 
