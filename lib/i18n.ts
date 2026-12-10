@@ -75,7 +75,7 @@ export const i18n = {
     },
     entries: {
       eyebrow: "",
-      title: "聊天、浏览、我的",
+      title: "聊天、浏览、树洞",
       lead: "三个入口，构成你在这个世界里的日常。",
       items: [
         {
@@ -89,7 +89,7 @@ export const i18n = {
           description: "角色与你共同组成的内容流。看到喜欢的动态，点一个赞、留一句评论。",
         },
         {
-          tag: "我的",
+          tag: "树洞",
           title: "个人主页与发布记录",
           description: "回看你自己发布过的每一条内容。那些说过的话，都被好好收着。",
         },
@@ -181,7 +181,7 @@ export const i18n = {
     },
     entries: {
       eyebrow: "",
-      title: "聊天、瀏覽、我的",
+      title: "聊天、瀏覽、樹洞",
       lead: "三個入口，構成你在這個世界裡的日常。",
       items: [
         {
@@ -195,7 +195,7 @@ export const i18n = {
           description: "角色與你共同組成的內容流。看到喜歡的動態，點一個讚、留一則留言。",
         },
         {
-          tag: "我的",
+          tag: "樹洞",
           title: "個人主頁與發布記錄",
           description: "回看你自己發布過的每一條內容。那些說過的話，都被好好收著。",
         },
@@ -287,7 +287,7 @@ export const i18n = {
     },
     entries: {
       eyebrow: "",
-      title: "Chat, Feed, Mine",
+      title: "Chat, Feed, Tree Hole",
       lead: "Three entries make up your everyday life in this world.",
       items: [
         {
@@ -301,7 +301,7 @@ export const i18n = {
           description: "A content stream made of characters and you. Like a post, leave a light comment.",
         },
         {
-          tag: "Mine",
+          tag: "Tree Hole",
           title: "Profile and post history",
           description: "Look back on everything you have posted. The things you said are kept with care.",
         },
