@@ -51,7 +51,7 @@ export function HourglassSplash({
       ? 'flex h-12 w-8 items-center justify-center overflow-visible text-white'
       : 'flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#f9887f_0%,#f47f88_25%,#f17c8d_50%,#f27a8f_100%)] px-4 text-white';
   const svgClass = embedded
-    ? 'h-[168px] w-[90px] overflow-visible text-white drop-shadow-[0_0_18px_rgba(251,201,214,0.45)] sm:h-[196px] sm:w-[106px]'
+    ? 'h-[132px] w-[71px] overflow-visible text-white drop-shadow-[0_0_18px_rgba(251,201,214,0.45)] sm:h-[154px] sm:w-[83px]'
     : compact
       ? 'h-12 w-[26px] overflow-visible text-white drop-shadow-[0_4px_8px_rgba(70,42,56,0.12)]'
       : 'h-[218px] w-[118px] overflow-visible text-white drop-shadow-[0_12px_26px_rgba(70,42,56,0.14)] sm:h-[244px] sm:w-[132px]';
@@ -76,6 +76,7 @@ export function HourglassSplash({
           <defs>
             <filter id={opaqueAlphaToWhiteId} colorInterpolationFilters="sRGB">
               <feColorMatrix
+                in="SourceGraphic"
                 type="matrix"
                 values="
                   0 0 0 0 1
@@ -83,10 +84,13 @@ export function HourglassSplash({
                   0 0 0 0 1
                   0 0 0 1 0
                 "
+                result="softWhite"
               />
-              <feComponentTransfer>
+              <feComponentTransfer in="SourceAlpha" result="outlineCore">
                 <feFuncA type="discrete" tableValues="0 0 0 0 0 0 1 1" />
               </feComponentTransfer>
+              <feMorphology in="outlineCore" operator="dilate" radius="1" result="outlineFringe" />
+              <feComposite in="softWhite" in2="outlineFringe" operator="in" />
             </filter>
             <filter id={sandOnlyId} colorInterpolationFilters="sRGB">
               <feComponentTransfer>
