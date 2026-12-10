@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-24 pb-6 sm:pt-28 md:pt-32 md:pb-8"
+      className="relative z-10 overflow-visible pt-24 pb-6 sm:pt-28 md:pt-32 md:pb-8"
     >
       {/* Subtle, even rose gradient ground */}
       <div
@@ -66,7 +66,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="mt-16 flex justify-center md:mt-20">
+        <div className="mt-16 flex translate-y-[52px] justify-center md:mt-20">
           <HourglassSplash embedded />
         </div>
       </div>
