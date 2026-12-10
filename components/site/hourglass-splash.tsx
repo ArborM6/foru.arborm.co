@@ -46,7 +46,7 @@ export function HourglassSplash({
       ? 'flex h-12 w-8 items-center justify-center overflow-visible text-white'
       : 'flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#f9887f_0%,#f47f88_25%,#f17c8d_50%,#f27a8f_100%)] px-4 text-white';
   const svgClass = embedded
-    ? 'h-[132px] w-[71px] overflow-visible text-white drop-shadow-[0_0_18px_rgba(251,201,214,0.45)] sm:h-[154px] sm:w-[83px]'
+    ? 'h-[66px] w-[35.5px] overflow-visible text-white opacity-60 drop-shadow-[0_0_18px_rgba(251,201,214,0.45)] sm:h-[77px] sm:w-[41.5px]'
     : compact
       ? 'h-12 w-[26px] overflow-visible text-white drop-shadow-[0_4px_8px_rgba(70,42,56,0.12)]'
       : 'h-[218px] w-[118px] overflow-visible text-white drop-shadow-[0_12px_26px_rgba(70,42,56,0.14)] sm:h-[244px] sm:w-[132px]';
