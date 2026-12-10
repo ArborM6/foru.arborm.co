@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import { motion } from "framer-motion"
 import { ArrowDown } from "lucide-react"
 import { useLanguage } from "./language-provider"
 import { PixelCalendarField } from "./pixel-calendar-field"
@@ -28,12 +27,7 @@ export function Hero() {
       <PixelCalendarField />
 
       <div className="relative max-w-4xl mx-auto px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="mx-auto w-full max-w-3xl lg:max-w-[820px]"
-        >
+        <div className="mx-auto w-full max-w-3xl lg:max-w-[820px]">
           <Image
             src="/images/BANNER-logo.png"
             alt="FOR YOU"
@@ -43,26 +37,17 @@ export function Hero() {
             sizes="(max-width: 768px) calc(100vw - 48px), 820px"
             className="block h-auto w-full select-none [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.65))_drop-shadow(0_0_6px_rgba(251,201,214,0.8))_drop-shadow(0_0_16px_rgba(247,140,166,0.62))_drop-shadow(0_0_32px_rgba(247,140,166,0.42))_drop-shadow(0_0_56px_rgba(224,112,143,0.26))]"
           />
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.12, ease: "easeOut" }}
-        >
+        <div>
           <h1 className="sr-only">{t.hero.title}</h1>
 
           <p className="mt-10 md:mt-12 max-w-2xl mx-auto text-base md:text-lg leading-relaxed text-foreground-muted">
             {t.hero.lead}
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.24, ease: "easeOut" }}
-          className="mt-9 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
+        <div className="mt-9 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             type="button"
             disabled
@@ -78,7 +63,7 @@ export function Hero() {
             {t.hero.ctaMore}
             <ArrowDown className="h-4 w-4" />
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
