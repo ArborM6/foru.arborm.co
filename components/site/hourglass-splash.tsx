@@ -31,16 +31,11 @@ export function HourglassSplash({
   const id = useId().replace(/:/g, '');
   const topClipId = `${id}-top-chamber`;
   const bottomClipId = `${id}-bottom-chamber`;
-  const topSandSourceClipId = `${id}-top-sand-source`;
   const topSandAnimationClipId = `${id}-top-sand-animation`;
   const topFrameClipId = `${id}-top-frame`;
-  const topSandMaskId = `${id}-top-sand`;
-  const lowerSandMaskId = `${id}-lower-sand`;
   const sourceMarkMaskId = `${id}-source-mark`;
   const frameMaskId = `${id}-frame`;
   const opaqueAlphaToWhiteId = `${id}-opaque-alpha-to-white`;
-  const sandOnlyId = `${id}-sand-only`;
-  const topSandOnlyId = `${id}-top-sand-only`;
   const markAlphaId = `${id}-mark-alpha`;
   const sandGradientId = `${id}-sand`;
   const cycleDuration = 5.25;
@@ -92,18 +87,6 @@ export function HourglassSplash({
               <feMorphology in="outlineCore" operator="dilate" radius="1" result="outlineFringe" />
               <feComposite in="softWhite" in2="outlineFringe" operator="in" />
             </filter>
-            <filter id={sandOnlyId} colorInterpolationFilters="sRGB">
-              <feComponentTransfer>
-                <feFuncA type="discrete" tableValues="0 1 0 0 0 0 0 0" />
-              </feComponentTransfer>
-              <feMorphology operator="erode" radius="1.2" />
-            </filter>
-            <filter id={topSandOnlyId} colorInterpolationFilters="sRGB">
-              <feComponentTransfer>
-                <feFuncA type="discrete" tableValues="0 0 0 1 1 0 0 0" />
-              </feComponentTransfer>
-              <feMorphology operator="dilate" radius="1.5" />
-            </filter>
             <filter id={markAlphaId} colorInterpolationFilters="sRGB">
               <feComponentTransfer>
                 <feFuncA type="linear" slope="1.65" />
@@ -115,54 +98,12 @@ export function HourglassSplash({
             <clipPath id={bottomClipId}>
               <path d={TOP_CHAMBER} transform="rotate(180 70 130)" />
             </clipPath>
-            <clipPath id={topSandSourceClipId}>
-              <rect x="34" y="94" width="72" height="33" />
-            </clipPath>
             <clipPath id={topSandAnimationClipId}>
               <path d="M32 88 H108 L72 131 H68 Z" />
             </clipPath>
             <clipPath id={topFrameClipId}>
               <rect x="0" y="0" width="140" height="132" />
             </clipPath>
-            <mask
-              id={topSandMaskId}
-              x="34"
-              y="94"
-              width="72"
-              height="33"
-              maskUnits="userSpaceOnUse"
-              style={{ maskType: 'alpha' }}
-            >
-              <image
-                href={hourglassArtwork}
-                x="0"
-                y="2"
-                width="140"
-                height="256"
-                preserveAspectRatio="none"
-                clipPath={`url(#${topSandSourceClipId})`}
-                filter={`url(#${topSandOnlyId})`}
-              />
-            </mask>
-            <mask
-              id={lowerSandMaskId}
-              x="0"
-              y="176"
-              width="140"
-              height="64"
-              maskUnits="userSpaceOnUse"
-              style={{ maskType: 'alpha' }}
-            >
-              <image
-                href={hourglassArtwork}
-                x="0"
-                y="2"
-                width="140"
-                height="256"
-                preserveAspectRatio="none"
-                filter={`url(#${sandOnlyId})`}
-              />
-            </mask>
             <mask
               id={sourceMarkMaskId}
               x="66"
@@ -248,13 +189,14 @@ export function HourglassSplash({
                     )}
                     <g transform="translate(0 -126)">
                       <g transform="translate(70 0) scale(1.2 1) translate(-70 0)">
-                        <rect
-                          x="34"
-                          y="94"
-                          width="72"
-                          height="33"
+                        <path
+                          d="M45 96.5
+                             C52 98.4 61 98.8 70 98.8
+                             C79 98.8 88 98.4 95 96.5
+                             C88 108 79 119 70.5 126.2
+                             C62 119 53 108 45 96.5
+                             Z"
                           fill={`url(#${sandGradientId})`}
-                          mask={`url(#${topSandMaskId})`}
                         />
                       </g>
                     </g>
@@ -276,13 +218,18 @@ export function HourglassSplash({
                       />
                     )}
                     <g transform="translate(0 -230)">
-                      <rect
-                        x="0"
-                        y="176"
-                        width="140"
-                        height="64"
+                      <path
+                        d="M24 224.2
+                           C30 228.6 40 229.6 50 226.2
+                           C58 223.4 64 218.2 70 214.2
+                           C76 218.2 82 223.4 90 226.2
+                           C100 229.6 110 228.6 116 224.2
+                           C112 214.5 108 208.6 102 205.4
+                           C92 199.2 82 192.4 70 189.6
+                           C58 192.4 48 199.2 38 205.4
+                           C32 208.6 28 214.5 24 224.2
+                           Z"
                         fill={`url(#${sandGradientId})`}
-                        mask={`url(#${lowerSandMaskId})`}
                       />
                     </g>
                   </g>
