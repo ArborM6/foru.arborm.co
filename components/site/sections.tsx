@@ -69,7 +69,7 @@ export function WorldSection() {
   const icons: LucideIcon[] = [Crown, Sparkles, Sprout]
 
   return (
-    <section id="world" className="relative overflow-hidden py-24 md:py-32">
+    <section id="world" className="relative overflow-hidden pt-12 pb-24 md:pt-16 md:pb-32">
       <FloatingHearts variant="world" />
       <div className="relative max-w-6xl mx-auto px-6">
         <SectionHeading
