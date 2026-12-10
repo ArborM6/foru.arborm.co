@@ -4,6 +4,7 @@ import Image from "next/image"
 import { ArrowDown } from "lucide-react"
 import { useLanguage } from "./language-provider"
 import { PixelCalendarField } from "./pixel-calendar-field"
+import { HourglassSplash } from "./hourglass-splash"
 
 export function Hero() {
   const { t } = useLanguage()
@@ -11,7 +12,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-24 pb-20 sm:pt-28 md:pt-32 md:pb-28"
+      className="relative overflow-hidden pt-24 pb-6 sm:pt-28 md:pt-32 md:pb-8"
     >
       {/* Subtle, even rose gradient ground */}
       <div
@@ -63,6 +64,10 @@ export function Hero() {
             {t.hero.ctaMore}
             <ArrowDown className="h-4 w-4" />
           </a>
+        </div>
+
+        <div className="mt-16 flex justify-center md:mt-20">
+          <HourglassSplash embedded />
         </div>
       </div>
     </section>
