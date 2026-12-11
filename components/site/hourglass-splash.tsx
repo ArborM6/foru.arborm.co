@@ -38,7 +38,8 @@ export function HourglassSplash({
   const opaqueAlphaToWhiteId = `${id}-opaque-alpha-to-white`;
   const markAlphaId = `${id}-mark-alpha`;
   const sandGradientId = `${id}-sand`;
-  const cycleDuration = 5.25;
+  // Sped up ~2x (5.25s → 2.625s per loop) at the user's request; keyTimes are unchanged, so the loop stays seamless.
+  const cycleDuration = 2.625;
   const Root = compact || embedded ? 'div' : 'main';
   const rootClass = embedded
     ? 'flex items-center justify-center overflow-visible text-white'
@@ -302,8 +303,8 @@ export function HourglassSplash({
                     reduceMotion
                       ? undefined
                       : {
-                          duration: 1.05,
-                          delay: particle * 0.3,
+                          duration: 0.525,
+                          delay: particle * 0.15,
                           ease: 'easeIn',
                           repeat: Infinity
                         }
