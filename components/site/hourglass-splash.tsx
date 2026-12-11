@@ -142,7 +142,8 @@ export function HourglassSplash({
                 filter={`url(#${opaqueAlphaToWhiteId})`}
                 clipPath={`url(#${topFrameClipId})`}
               />
-              <g transform="rotate(180 70 130)">
+              {/* Promo page: lower heart outline at ~35% opacity, matching the source artwork */}
+              <g transform="rotate(180 70 130)" opacity={embedded ? 0.35 : undefined}>
                 <image
                   href={hourglassArtwork}
                   x="0"
