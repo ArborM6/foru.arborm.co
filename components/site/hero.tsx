@@ -66,7 +66,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="mt-16 flex translate-y-[52px] justify-center md:mt-20">
+        <div className="mt-16 mb-5 flex translate-y-[72px] justify-center md:mt-20">
           <HourglassSplash embedded />
         </div>
       </div>
